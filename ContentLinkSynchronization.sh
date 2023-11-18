@@ -166,10 +166,8 @@ create_cids() {
 }
 
 if $create; then
-  create_cids sha512
   create_cids cid
 else
-  verify_cids sha512
   verify_cids cid
   echo ""
   echo "Verification completed successfully."
