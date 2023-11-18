@@ -39,6 +39,8 @@ This script should be executed prior to releases. The steps are:
 4. Run this script with the --root-cid flag given the root-cid from the previous step. This will verify and copy data files into their location in the ITK source tree.
 5. Commit the result with datalad save -m "ENH: Updates for ITK-v<itk-release-version>"
 6. Upload the repository update to web3.storage: w3 put . --no-wrap -n ITKData-v<itk-release-version> -H
+7. Update the README.md with the new root CID.
+8. Save the README.md update with datalad save -m "DOC: Update root CID for ITK-v<itk-release-version>"
 7. Pin the resulting root CID for across pinning resources.
 helpcontent
 }
