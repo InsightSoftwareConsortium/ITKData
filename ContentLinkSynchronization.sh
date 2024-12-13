@@ -17,8 +17,6 @@
 #
 #==========================================================================*/
 
-set -x
-
 help_details() {
 cat <<helpcontent
 Usage: ContentLinkSynchronization.sh [--create] [--root-cid <ITKData root cid>] <ITK source tree path>
