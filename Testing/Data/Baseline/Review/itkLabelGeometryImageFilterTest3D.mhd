@@ -1,1 +1,13 @@
-../../../../.git/annex/objects/4z/63/MD5E-s340--30abc985b9519360a12ae7ce21a1bfc9.mhd/MD5E-s340--30abc985b9519360a12ae7ce21a1bfc9.mhd
+ObjectType = Image
+NDims = 3
+BinaryData = True
+BinaryDataByteOrderMSB = False
+CompressedData = False
+TransformMatrix = 1 0 0 0 1 0 0 0 1
+Offset = -2.44885 17.2097 1
+CenterOfRotation = 0 0 0
+ElementSpacing = 2 2 2
+DimSize = 41 21 19
+AnatomicalOrientation = ???
+ElementType = MET_UCHAR
+ElementDataFile = itkLabelGeometryImageFilterTest3D.raw
