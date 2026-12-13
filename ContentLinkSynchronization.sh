@@ -33,15 +33,17 @@ Once executed, a datalad commit can be created from the result.
 
 This script should be executed prior to releases. The steps are:
 
-1. Check out the version of ITK whose data will archived.
+1. Check out the version of ITK whose data will be archived.
 2. Run this script with the --create flag. This will copy new objects into Objects/CID/.
-3. Upload the tree with: w3 put . --no-wrap -n ITKData-pre-verify -H
-4. Run this script with the --root-cid flag given the root-cid from the previous step. This will verify and copy data files into their location in the ITK source tree.
-5. Commit the result with datalad save -m "ENH: Updates for ITK-v<itk-release-version>"
-6. Upload the repository update to web3.storage: w3 put . --no-wrap -n ITKData-v<itk-release-version> -H
-7. Update the README.md with the new root CID.
-8. Save the README.md update with datalad save -m "DOC: Update root CID for ITK-v<itk-release-version>"
-7. Pin the resulting root CID for across pinning resources.
+3. Save them with datalad save -m "ENH: Pre-updates for ITK-v<itk-release-version>"
+4. Add the tree to the local IPFS node, which must use the unixfs-v1-2025 import
+   profile (ipfs config profile apply unixfs-v1-2025):
+     ipfs add -r -Q --cid-version=1 --dereference-symlinks .
+5. Run this script with the --root-cid flag given the root CID from the previous step. This will verify and copy data files into their location in the ITK source tree.
+6. Commit the result with datalad save -m "ENH: Updates for ITK-v<itk-release-version>"
+7. Repeat step 4 to obtain the release root CID.
+8. Update the README.md with the release root CID and save it with datalad save -m "DOC: Update root CID for ITK-v<itk-release-version>"
+9. Pin the release root CID on Pinata and upload the tree to Hugging Face, as described in ITK's Documentation/Maintenance/Release.md.
 helpcontent
 }
 
