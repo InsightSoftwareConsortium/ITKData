@@ -127,8 +127,10 @@ verify_cids() {
       fi
     fi
     output_path="${top_level_dir}/$data_path"
-    if ! test -e "$output_path"; then
-      mkdir -p $(dirname "$output_path")
+    # A data file whose content link changed keeps its path: replace it.
+    if ! cmp -s "$object_path" "$output_path"; then
+      mkdir -p "$(dirname "$output_path")"
+      rm -f "$output_path"
       cp "$object_path" "$output_path"
     fi
   done || exit 1
